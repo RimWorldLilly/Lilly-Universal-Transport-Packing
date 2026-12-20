@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Lilly Universal Transport Packing</name>
+  <packageId>lilly.universaltransportpacking</packageId>
+  <author>Lilly</author>
+  <url>https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>lilly.passengershuttlepacking</li>
+    <li>lilly.ancienthatchpacking</li>
+  </loadAfter>
+  <description>RimWorld 1.7의 주요 운반 대상 지정 창에 두 개의 공통 일괄 선택 버튼을 추가하는 편의 모드입니다. 여객 왕복선, 일반 수송 포드, Odyssey 고대 저장고, 상단 구성 및 상단 재편 창에서 물품과 Pawn 범주의 선택 수량을 각각 최대치로 빠르게 설정할 수 있습니다.
+
+[적용 대상]
+• 운송기 적재 창(Dialog_LoadTransporters): 여객 왕복선뿐 아니라 일반 수송 포드 등 이 창을 사용하는 모든 바닐라 운송기에 적용합니다.
+• 고대 저장고 이탈 창(Dialog_EnterPortal): Odyssey의 포탈을 통해 폰과 물품을 이동시키는 창에 적용합니다.
+• 상단 구성 창(Dialog_FormCaravan): 새 상단을 만들거나 기존 상단을 재편하는 창에 적용합니다. 폰, 물품, 여행 보급품 중 현재 어느 탭을 보고 있든 전체 전송 목록을 대상으로 선택합니다.
+
+[버튼 기능]
+• 물품 최대 선택: ThingCategory.Pawn이 아닌 모든 전송 항목에 각 항목의 GetMaximumToTransfer() 값을 적용합니다. 일반 물품, 자원, 장비, 식량 등 Pawn이 아닌 항목이 대상입니다.
+• 사람·동물 최대 선택: ThingCategory.Pawn으로 분류되는 항목만 최대 전송 수량으로 설정합니다. 인간, 동물, 메카노이드 등 Pawn 범주가 포함됩니다.
+• 분류별 독립 처리: 누른 버튼의 분류만 변경합니다. 다른 분류의 선택 수량을 초기화하거나 변경하지 않습니다.
+• 두 버튼은 기존 초기화, 적재, 전송, 출발, 취소 버튼을 대체하지 않습니다. 기존 버튼과 겹치지 않는 빈 공간이 충분할 때만 표시합니다.
+
+[상단 구성 창의 자동 여행 보급품]
+상단 구성 창에서 버튼을 누르면 바닐라의 자동 여행 보급품 선택을 해제하고 수동 선택으로 전환합니다. 자동 선택이 켜져 있으면 폰이나 물품을 변경한 뒤 바닐라가 여행 보급품을 다시 계산하여 다른 분류의 선택 상태까지 바꿀 수 있기 때문입니다. 수동 전환 후에는 두 버튼이 선택한 분류만 변경하고, 상단의 질량·수용량·이동 및 식량 관련 계산을 바닐라 알림 메서드로 갱신합니다.
+
+[기존 개별 모드와의 호환]
+Lilly Passenger Shuttle Packing 또는 Lilly Ancient Hatch Packing이 함께 활성화되어 있으면 해당 모드가 이미 처리하는 창에서는 중복 버튼을 그리지 않습니다. 기존 개별 모드를 계속 사용해도 중복 표시는 방지됩니다. 새 모드의 통합 버튼을 해당 창에서 사용하려면 대응하는 기존 개별 모드를 비활성화하세요. 두 개별 모드는 새 모드의 필수 의존성이 아닙니다.
+
+[의존성 및 범위]
+• RimWorld 1.7 전용입니다.
+• Harmony가 필요합니다.
+• 현재 확인한 바닐라 운반 창 세 종류를 대상으로 합니다. 별도 모드가 자체적으로 구현한 독립 운반 창까지 자동으로 패치하는 범용 프레임워크는 아닙니다.
+• 설정 메뉴나 별도 옵션은 추가하지 않습니다.
+
+English
+Adds matching All Items Max and People/Animals Max buttons to three vanilla RimWorld 1.7 transfer dialogs: Dialog_LoadTransporters (including ordinary transport pods and passenger shuttles), Dialog_EnterPortal (Odyssey Ancient Hatch), and Dialog_FormCaravan (caravan formation and reforming). Each button changes only its own category, using ThingCategory.Pawn to distinguish pawns from other things. The caravan dialog switches automatic travel-supply selection off before applying a manual bulk selection so vanilla recalculation does not overwrite the other category. Existing vanilla controls are preserved, and buttons are drawn only when there is enough room. If either of the two older Lilly packing mods is active, this mod skips the corresponding dialog to prevent duplicate buttons; disable that older mod to use this mod's buttons there. Requires Harmony and targets RimWorld 1.7.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.2</modVersion>
+</ModMetaData>
