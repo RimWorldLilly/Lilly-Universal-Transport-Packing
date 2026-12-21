@@ -4,6 +4,7 @@
   <packageId>lilly.universaltransportpacking</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -49,5 +50,5 @@ English
 Adds matching All Items Max and People/Animals Max buttons to three vanilla RimWorld 1.7 transfer dialogs: Dialog_LoadTransporters (including ordinary transport pods and passenger shuttles), Dialog_EnterPortal (Odyssey Ancient Hatch), and Dialog_FormCaravan (caravan formation and reforming). Each button changes only its own category, using ThingCategory.Pawn to distinguish pawns from other things. The caravan dialog switches automatic travel-supply selection off before applying a manual bulk selection so vanilla recalculation does not overwrite the other category. Existing vanilla controls are preserved, and buttons are drawn only when there is enough room. If either of the two older Lilly packing mods is active, this mod skips the corresponding dialog to prevent duplicate buttons; disable that older mod to use this mod's buttons there. Requires Harmony and targets RimWorld 1.7.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.2</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.3</modVersion>
 </ModMetaData>
