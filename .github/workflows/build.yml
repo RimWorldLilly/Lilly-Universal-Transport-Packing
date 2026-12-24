@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: mod-build-${{ github.ref }}
+  group: mod-build-main
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +41,7 @@ jobs:
           dotnet build "Source/Mod.csproj" --configuration Release --nologo "-p:GameRoot=$referenceRoot" "-p:HarmonyPath=$(Join-Path $referenceRoot '0Harmony.dll')"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path "Assemblies/LillyUniversalTransportPacking.dll")) { throw "Build output DLL missing." }
-      - name: Commit built DLL
+      - name: Commit built DLL and release metadata
         shell: pwsh
         run: |
           git config user.name "github-actions[bot]"
@@ -49,6 +49,21 @@ jobs:
           git add -- "Assemblies/LillyUniversalTransportPacking.dll"
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) { Write-Host "DLL unchanged."; exit 0 }
-          git commit -m "Build: update mod DLL [skip ci]"
+
+          $nextPatch = [int](git rev-list --count HEAD) + 1
+          $aboutPath = "About/About.xml"
+          $about = Get-Content $aboutPath -Raw
+          $replacement = '1' + $nextPatch + '2'
+          $about = [regex]::Replace($about, '(<modVersion[^>]*>\d+\.\d+\.)\d+(</modVersion>)', $replacement)
+          Set-Content -Path $aboutPath -Value $about -Encoding utf8
+
+          $changelogPath = "CHANGELOG.txt"
+          $nl = [Environment]::NewLine
+          $entry = "v1.2.$nextPatch" + $nl + "- [빌드] GitHub Actions Release 빌드 산출 DLL 갱신." + $nl + $nl
+          $oldLog = Get-Content $changelogPath -Raw
+          Set-Content -Path $changelogPath -Value ($entry + $oldLog) -Encoding utf8
+
+          git add -- "About/About.xml" "CHANGELOG.txt"
+          git commit -m "Build: update mod DLL and release metadata [skip ci]"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git push origin "HEAD:$env:GITHUB_REF_NAME"

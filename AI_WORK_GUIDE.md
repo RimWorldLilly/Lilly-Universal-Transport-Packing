@@ -6,7 +6,7 @@
 - PackageId / Harmony ID: lilly.universaltransportpacking
 - 대상 게임: RimWorld 1.7
 - 필수 의존성: Harmony
-- 현재 About 버전: 1.2.16 (기본 브랜치 누적 커밋 16 기준)
+- 현재 About 버전: 1.2.18 (기본 브랜치 누적 커밋 18 기준)
 
 작업 시작 전 README.md와 RimWorldModBase의 README.MD 및 관련 작업 스킬을 읽는다.
 공통 빌드·경로·버전·CHANGELOG 규칙은 https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD 를 따른다.
