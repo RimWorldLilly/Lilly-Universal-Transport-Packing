@@ -55,6 +55,7 @@ namespace Lilly.UniversalTransportPacking.Utilities
             float width = (right - firstX - ButtonGap) / 2f;
             if (width < MinimumButtonWidth) return false;
             DrawButtons(rect, firstX, firstX + width + ButtonGap, width, action);
+            DrawSettingsButton(rect);
             return true;
         }
 
@@ -99,7 +100,6 @@ namespace Lilly.UniversalTransportPacking.Utilities
                         1 => string.Compare(pa?.LabelShort, pb?.LabelShort, StringComparison.CurrentCultureIgnoreCase),
                         2 => (pb?.health?.summaryHealth?.SummaryHealthPercent ?? 0f).CompareTo(pa?.health?.summaryHealth?.SummaryHealthPercent ?? 0f),
                         3 => (pb?.GetStatValue(StatDefOf.MoveSpeed) ?? 0f).CompareTo(pa?.GetStatValue(StatDefOf.MoveSpeed) ?? 0f),
-                        4 => (pb?.kindDef?.combatPower ?? 0f).CompareTo(pa?.kindDef?.combatPower ?? 0f),
                         _ => (pb?.kindDef?.combatPower ?? 0f).CompareTo(pa?.kindDef?.combatPower ?? 0f)
                     };
                     return result != 0 ? result : string.Compare(pa?.LabelShort, pb?.LabelShort, StringComparison.CurrentCultureIgnoreCase);
@@ -167,7 +167,14 @@ namespace Lilly.UniversalTransportPacking.Utilities
 
         internal static void IsModLoadedDummy() { }
 
-        internal static void DrawSettingsButton(Rect rect)\n        {\n            Rect button = new Rect(rect.width - 160f - 70f - 6f, rect.height - 55f - 17f, 70f, 40f);\n            if (Widgets.ButtonText(button, "LillyUniversalTransportPacking_Settings".Translate()))\n                Find.WindowStack.Add(new Dialog_ModSettings(UniversalTransportPackingMod.Instance));\n        }\n\n        internal static bool IsModLoaded(string packageId)
+        internal static void DrawSettingsButton(Rect rect)\n        {\n            Rect button = new Rect(rect.width - 160f - 70f - 6f, rect.height - 55f - 17f, 70f, 40f);\n            if (Widgets.ButtonText(button, "LillyUniversalTransportPacking_Settings".Translate()))\n                Find.WindowStack.Add(new Dialog_ModSettings(UniversalTransportPackingMod.Instance));\n        }\n\n        internal static void DrawSettingsButton(Rect rect)
+        {
+            Rect button = new Rect(rect.width - 160f - 70f - 6f, rect.height - 55f - 17f, 70f, 40f);
+            if (Widgets.ButtonText(button, "LillyUniversalTransportPacking_Settings".Translate()))
+                Find.WindowStack.Add(new Dialog_ModSettings(UniversalTransportPackingMod.Instance));
+        }
+
+        internal static bool IsModLoaded(string packageId)
         {
             foreach (ModContentPack mod in LoadedModManager.RunningModsListForReading)
                 if (mod != null && mod.PackageId == packageId) return true;

@@ -8,6 +8,7 @@ namespace Lilly.UniversalTransportPacking
 {
     public sealed class UniversalTransportPackingMod : Mod
     {
+        private static string pawnCountBuffer = "10";
         public static UniversalTransportPackingMod Instance { get; private set; }
         public UniversalTransportPackingSettings Settings { get; private set; }
 
