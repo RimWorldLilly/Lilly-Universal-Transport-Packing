@@ -51,7 +51,7 @@ namespace Lilly.UniversalTransportPacking.Utilities
         {
             const float vanillaWidth = 160f;
             float firstX = rect.width / 2f + vanillaWidth / 2f + ButtonGap;
-            float right = rect.width - vanillaWidth - ButtonGap;
+            float right = rect.width - vanillaWidth - ButtonGap - 76f;
             float width = (right - firstX - ButtonGap) / 2f;
             if (width < MinimumButtonWidth) return false;
             DrawButtons(rect, firstX, firstX + width + ButtonGap, width, action);
@@ -65,7 +65,7 @@ namespace Lilly.UniversalTransportPacking.Utilities
             if (Widgets.ButtonText(button, "LillyUniversalTransportPacking_Sort".Translate()))
             {
                 List<FloatMenuOption> options = new List<FloatMenuOption>();
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 4; i++)
                 {
                     int mode = i;
                     options.Add(new FloatMenuOption(("LillyUniversalTransportPacking_PawnSort_" + i).Translate(),

@@ -38,7 +38,7 @@ namespace Lilly.UniversalTransportPacking.Patches
             }
         }
 
-        private static void Execute(Dialog_LoadTransporters dialog, int action)
+        private static bool IncludePawnsMass(Dialog_LoadTransporters dialog)\n        {\n            var transporters = TransportersField?.GetValue(dialog) as List<CompTransporter>;\n            if (transporters == null || transporters.Count == 0) return true;\n            CompShuttle shuttle = transporters[0].parent.TryGetComp<CompShuttle>();\n            return shuttle == null || shuttle.requiredColonistCount == 0;\n        }\n\n        private static void Execute(Dialog_LoadTransporters dialog, int action)
         {
             var list = TransferableSelectionUtility.GetTransferables(dialog, TransferablesField, nameof(Dialog_LoadTransporters));
             if (list == null) return;
@@ -48,7 +48,7 @@ namespace Lilly.UniversalTransportPacking.Patches
             else if (action == 3)
             {
                 float capacity = (float)(MassCapacity?.GetValue(dialog) ?? 0f);
-                TransferableSelectionUtility.FillItems(list, capacity, () => (float)(MassUsage?.GetValue(dialog) ?? 0f));
+                TransferableSelectionUtility.FillItems(list, capacity, () => CollectionsMassCalculator.MassUsageTransferables(list, IgnorePawnsInventoryMode.IgnoreIfAssignedToUnload, IncludePawnsMass(dialog), false));
             }
             CountChanged?.Invoke(dialog, null);
         }
