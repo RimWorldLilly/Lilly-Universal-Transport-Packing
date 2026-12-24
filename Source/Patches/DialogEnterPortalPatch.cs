@@ -17,7 +17,8 @@ namespace Lilly.UniversalTransportPacking.Patches
         private static void Postfix(Dialog_EnterPortal __instance, Rect rect)
         {
             if (TransferableSelectionUtility.IsModLoaded(LegacyPackageId)) return;
-            TransferableSelectionUtility.DrawBetweenResetAndAccept(rect, action => Execute(__instance, action));
+            // Portals have no mass limit, so "Fill Items" would duplicate "Select All Items".
+            TransferableSelectionUtility.DrawBetweenResetAndAccept(rect, action => Execute(__instance, action), false);
         }
 
         [HarmonyPatch(typeof(Dialog_EnterPortal), "DoWindowContents")]
@@ -37,7 +38,6 @@ namespace Lilly.UniversalTransportPacking.Patches
             if (action == 0) TransferableSelectionUtility.SelectMaximum(list, true);
             else if (action == 1) TransferableSelectionUtility.SelectMaximum(list, false);
             else if (action == 2) TransferableSelectionUtility.SelectPawnCount(list);
-            else if (action == 3) TransferableSelectionUtility.SelectMaximum(list, false);
         }
     }
 }

@@ -27,7 +27,7 @@ namespace Lilly.UniversalTransportPacking.Utilities
             return result;
         }
 
-        internal static void DrawButtons(Rect rect, float firstX, float secondX, float buttonWidth, Action<int> action)
+        internal static void DrawButtons(Rect rect, float firstX, float secondX, float buttonWidth, Action<int> action, bool showFillItems = true)
         {
             if (action == null || buttonWidth < MinimumButtonWidth) return;
             float y = rect.height - ButtonYFromBottom;
@@ -35,7 +35,8 @@ namespace Lilly.UniversalTransportPacking.Utilities
             DrawButton(new Rect(firstX, y, buttonWidth, half), "LillyUniversalTransportPacking_SelectAllPawns", () => action(0));
             DrawButton(new Rect(secondX, y, buttonWidth, half), "LillyUniversalTransportPacking_SelectAllItems", () => action(1));
             DrawButton(new Rect(firstX, y + half + 3f, buttonWidth, half), "LillyUniversalTransportPacking_SelectPawnCount", () => action(2));
-            DrawButton(new Rect(secondX, y + half + 3f, buttonWidth, half), "LillyUniversalTransportPacking_FillItems", () => action(3));
+            if (showFillItems)
+                DrawButton(new Rect(secondX, y + half + 3f, buttonWidth, half), "LillyUniversalTransportPacking_FillItems", () => action(3));
         }
 
         private static void DrawButton(Rect rect, string key, Action action)
@@ -47,14 +48,14 @@ namespace Lilly.UniversalTransportPacking.Utilities
             }
         }
 
-        internal static bool DrawBetweenResetAndAccept(Rect rect, Action<int> action)
+        internal static bool DrawBetweenResetAndAccept(Rect rect, Action<int> action, bool showFillItems = true)
         {
             const float vanillaWidth = 160f;
             float firstX = rect.width / 2f + vanillaWidth / 2f + ButtonGap;
             float right = rect.width - vanillaWidth - ButtonGap - 76f;
             float width = (right - firstX - ButtonGap) / 2f;
             if (width < MinimumButtonWidth) return false;
-            DrawButtons(rect, firstX, firstX + width + ButtonGap, width, action);
+            DrawButtons(rect, firstX, firstX + width + ButtonGap, width, action, showFillItems);
             DrawSettingsButton(rect);
             return true;
         }
