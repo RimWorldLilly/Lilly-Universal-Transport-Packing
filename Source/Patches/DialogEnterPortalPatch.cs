@@ -37,7 +37,7 @@ namespace Lilly.UniversalTransportPacking.Patches
             if (action == 0) TransferableSelectionUtility.SelectMaximum(list, true);
             else if (action == 1) TransferableSelectionUtility.SelectMaximum(list, false);
             else if (action == 2) TransferableSelectionUtility.SelectPawnCount(list);
-            // Ancient portals do not expose a mass capacity, so the mass-fill action is intentionally a no-op.
+            else if (action == 3) TransferableSelectionUtility.SelectMaximum(list, false);
         }
     }
 }
