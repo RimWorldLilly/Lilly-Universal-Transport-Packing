@@ -22,7 +22,7 @@ namespace Lilly.UniversalTransportPacking.Patches
         private static void Postfix(Dialog_FormCaravan __instance, Rect rect)
         {
             float resetX = rect.width / 2f - 168.5f;
-            float routeX = rect.width / 2f + 168.5f;
+            float routeX = rect.width / 2f + 8.5f;
             float firstX = 166f;
             float secondX = routeX + 166f;
             float width = Mathf.Min(resetX - firstX - 6f, rect.width - 160f - secondX - 82f);
