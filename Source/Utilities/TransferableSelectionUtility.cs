@@ -167,7 +167,7 @@ namespace Lilly.UniversalTransportPacking.Utilities
 
         internal static void IsModLoadedDummy() { }
 
-        internal static bool IsModLoaded(string packageId)
+        internal static void DrawSettingsButton(Rect rect)\n        {\n            Rect button = new Rect(rect.width - 160f - 70f - 6f, rect.height - 55f - 17f, 70f, 40f);\n            if (Widgets.ButtonText(button, "LillyUniversalTransportPacking_Settings".Translate()))\n                Find.WindowStack.Add(new Dialog_ModSettings(UniversalTransportPackingMod.Instance));\n        }\n\n        internal static bool IsModLoaded(string packageId)
         {
             foreach (ModContentPack mod in LoadedModManager.RunningModsListForReading)
                 if (mod != null && mod.PackageId == packageId) return true;

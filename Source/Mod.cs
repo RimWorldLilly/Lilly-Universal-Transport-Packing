@@ -33,7 +33,7 @@ namespace Lilly.UniversalTransportPacking
             listing.GapLine();
             listing.Label("LillyUniversalTransportPacking_SettingsPawnSort".Translate());
             if (listing.ButtonText(("LillyUniversalTransportPacking_PawnSort_" + Settings.pawnSortMode).Translate()))
-                Settings.pawnSortMode = (Settings.pawnSortMode + 1) % 5;
+                Settings.pawnSortMode = (Settings.pawnSortMode + 1) % 4;
             listing.Label("LillyUniversalTransportPacking_SettingsItemSort".Translate());
             if (listing.ButtonText(("LillyUniversalTransportPacking_ItemSort_" + Settings.itemSortMode).Translate()))
                 Settings.itemSortMode = (Settings.itemSortMode + 1) % 4;

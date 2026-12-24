@@ -44,7 +44,7 @@ namespace Lilly.UniversalTransportPacking.Patches
             var list = TransferableSelectionUtility.GetTransferables(dialog, TransferablesField, nameof(Dialog_FormCaravan));
             if (list == null || AutoSelectField == null || TravelTransferField == null || NotifyChanged == null) return;
             AutoSelectField.SetValue(dialog, false);
-            (TravelTransferField.GetValue(dialog) as TransferableOneWayWidget).IfNotNull(w => w.readOnly = false);
+            var travelWidget = TravelTransferField.GetValue(dialog) as TransferableOneWayWidget;\n            if (travelWidget != null) travelWidget.readOnly = false;
             if (action == 0) TransferableSelectionUtility.SelectMaximum(list, true);
             else if (action == 1) TransferableSelectionUtility.SelectMaximum(list, false);
             else if (action == 2) TransferableSelectionUtility.SelectPawnCount(list);
