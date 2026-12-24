@@ -38,7 +38,15 @@ namespace Lilly.UniversalTransportPacking.Patches
             }
         }
 
-        private static bool IncludePawnsMass(Dialog_LoadTransporters dialog)\n        {\n            var transporters = TransportersField?.GetValue(dialog) as List<CompTransporter>;\n            if (transporters == null || transporters.Count == 0) return true;\n            CompShuttle shuttle = transporters[0].parent.TryGetComp<CompShuttle>();\n            return shuttle == null || shuttle.requiredColonistCount == 0;\n        }\n\n        private static void Execute(Dialog_LoadTransporters dialog, int action)
+        private static bool IncludePawnsMass(Dialog_LoadTransporters dialog)
+        {
+            var transporters = TransportersField?.GetValue(dialog) as List<CompTransporter>;
+            if (transporters == null || transporters.Count == 0) return true;
+            CompShuttle shuttle = transporters[0].parent.TryGetComp<CompShuttle>();
+            return shuttle == null || shuttle.requiredColonistCount == 0;
+        }
+
+        private static void Execute(Dialog_LoadTransporters dialog, int action)
         {
             var list = TransferableSelectionUtility.GetTransferables(dialog, TransferablesField, nameof(Dialog_LoadTransporters));
             if (list == null) return;

@@ -16,7 +16,8 @@ namespace Lilly.UniversalTransportPacking.Patches
         private static readonly FieldInfo TravelTransferField = AccessTools.Field(typeof(Dialog_FormCaravan), "travelSuppliesTransfer");
         private static readonly MethodInfo NotifyChanged = AccessTools.Method(typeof(Dialog_FormCaravan), "Notify_TransferablesChanged");
         private static readonly PropertyInfo MassCapacity = AccessTools.Property(typeof(Dialog_FormCaravan), "MassCapacity");
-        private static readonly PropertyInfo IgnoreInventoryMode = AccessTools.Property(typeof(Dialog_FormCaravan), "IgnoreInventoryMode");\n        private static readonly PropertyInfo AutoStripCorpses = AccessTools.Property(typeof(Dialog_FormCaravan), "AutoStripSpawnedCorpses");
+        private static readonly PropertyInfo IgnoreInventoryMode = AccessTools.Property(typeof(Dialog_FormCaravan), "IgnoreInventoryMode");
+        private static readonly PropertyInfo AutoStripCorpses = AccessTools.Property(typeof(Dialog_FormCaravan), "AutoStripSpawnedCorpses");
 
         private static void Postfix(Dialog_FormCaravan __instance, Rect rect)
         {
@@ -26,7 +27,8 @@ namespace Lilly.UniversalTransportPacking.Patches
             float secondX = routeX + 166f;
             float width = Mathf.Min(resetX - firstX - 6f, rect.width - 160f - secondX - 82f);
             if (width < 75f) return;
-            TransferableSelectionUtility.DrawButtons(rect, firstX, secondX, width, action => Execute(__instance, action));\n            TransferableSelectionUtility.DrawSettingsButton(rect);
+            TransferableSelectionUtility.DrawButtons(rect, firstX, secondX, width, action => Execute(__instance, action));
+            TransferableSelectionUtility.DrawSettingsButton(rect);
         }
 
         [HarmonyPatch(typeof(Dialog_FormCaravan), "DoWindowContents")]
@@ -44,7 +46,8 @@ namespace Lilly.UniversalTransportPacking.Patches
             var list = TransferableSelectionUtility.GetTransferables(dialog, TransferablesField, nameof(Dialog_FormCaravan));
             if (list == null || AutoSelectField == null || TravelTransferField == null || NotifyChanged == null) return;
             AutoSelectField.SetValue(dialog, false);
-            var travelWidget = TravelTransferField.GetValue(dialog) as TransferableOneWayWidget;\n            if (travelWidget != null) travelWidget.readOnly = false;
+            var travelWidget = TravelTransferField.GetValue(dialog) as TransferableOneWayWidget;
+            if (travelWidget != null) travelWidget.readOnly = false;
             if (action == 0) TransferableSelectionUtility.SelectMaximum(list, true);
             else if (action == 1) TransferableSelectionUtility.SelectMaximum(list, false);
             else if (action == 2) TransferableSelectionUtility.SelectPawnCount(list);
