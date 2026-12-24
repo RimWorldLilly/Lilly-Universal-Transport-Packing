@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LillyUniversalTransportPacking_SelectAllItems>All Items Max</LillyUniversalTransportPacking_SelectAllItems>
-  <LillyUniversalTransportPacking_SelectAllPawns>Pawns Max</LillyUniversalTransportPacking_SelectAllPawns>
+  <LillyUniversalTransportPacking_SelectAllItems>All Items</LillyUniversalTransportPacking_SelectAllItems>
+  <LillyUniversalTransportPacking_SelectAllPawns>All Pawns</LillyUniversalTransportPacking_SelectAllPawns>
+  <LillyUniversalTransportPacking_SelectPawnCount>Select Pawn Count</LillyUniversalTransportPacking_SelectPawnCount>
+  <LillyUniversalTransportPacking_FillItems>Fill Items</LillyUniversalTransportPacking_FillItems>
+  <LillyUniversalTransportPacking_Sort>Sort</LillyUniversalTransportPacking_Sort>
+  <LillyUniversalTransportPacking_SettingsPawnCount>Automatic pawn count: {0}</LillyUniversalTransportPacking_SettingsPawnCount>
+  <LillyUniversalTransportPacking_SettingsReserveMass>Reserve mass (kg): {0}</LillyUniversalTransportPacking_SettingsReserveMass>
+  <LillyUniversalTransportPacking_SettingsPawnSort>Pawn sort order</LillyUniversalTransportPacking_SettingsPawnSort>
+  <LillyUniversalTransportPacking_SettingsItemSort>Item sort order</LillyUniversalTransportPacking_SettingsItemSort>
+  <LillyUniversalTransportPacking_PawnSort_0>Combat power (high to low)</LillyUniversalTransportPacking_PawnSort_0>
+  <LillyUniversalTransportPacking_PawnSort_1>Name</LillyUniversalTransportPacking_PawnSort_1>
+  <LillyUniversalTransportPacking_PawnSort_2>Health (high to low)</LillyUniversalTransportPacking_PawnSort_2>
+  <LillyUniversalTransportPacking_PawnSort_3>Movement speed (high to low)</LillyUniversalTransportPacking_PawnSort_3>
+  <LillyUniversalTransportPacking_PawnSort_4>Combat power (high to low)</LillyUniversalTransportPacking_PawnSort_4>
+  <LillyUniversalTransportPacking_ItemSort_0>Name</LillyUniversalTransportPacking_ItemSort_0>
+  <LillyUniversalTransportPacking_ItemSort_1>Lightest first</LillyUniversalTransportPacking_ItemSort_1>
+  <LillyUniversalTransportPacking_ItemSort_2>Heaviest first</LillyUniversalTransportPacking_ItemSort_2>
+  <LillyUniversalTransportPacking_ItemSort_3>Highest value first</LillyUniversalTransportPacking_ItemSort_3>
 </LanguageData>

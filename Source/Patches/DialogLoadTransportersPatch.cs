@@ -11,74 +11,46 @@ namespace Lilly.UniversalTransportPacking.Patches
     [HarmonyPatch(typeof(Dialog_LoadTransporters), "DoBottomButtons")]
     internal static class DialogLoadTransportersPatch
     {
-        private const string LegacyPassengerShuttlePackingPackageId = "lilly.passengershuttlepacking";
-
-        private static readonly FieldInfo TransportersField =
-            AccessTools.Field(typeof(Dialog_LoadTransporters), "transporters");
-
-        private static readonly FieldInfo TransferablesField =
-            AccessTools.Field(typeof(Dialog_LoadTransporters), "transferables");
-
-        private static readonly MethodInfo CountToTransferChangedMethod =
-            AccessTools.Method(typeof(Dialog_LoadTransporters), "CountToTransferChanged");
+        private const string LegacyPackageId = "lilly.passengershuttlepacking";
+        private static readonly FieldInfo TransportersField = AccessTools.Field(typeof(Dialog_LoadTransporters), "transporters");
+        private static readonly FieldInfo TransferablesField = AccessTools.Field(typeof(Dialog_LoadTransporters), "transferables");
+        private static readonly MethodInfo CountChanged = AccessTools.Method(typeof(Dialog_LoadTransporters), "CountToTransferChanged");
+        private static readonly PropertyInfo MassCapacity = AccessTools.Property(typeof(Dialog_LoadTransporters), "MassCapacity");
+        private static readonly PropertyInfo MassUsage = AccessTools.Property(typeof(Dialog_LoadTransporters), "MassUsage");
 
         private static void Postfix(Dialog_LoadTransporters __instance, Rect rect)
         {
-            // The older standalone mod already draws these buttons for passenger shuttles.
-            // Keep this patch active for every other transporter, including ordinary pods.
-            if (IsHandledByLegacyPassengerShuttlePacking(__instance))
+            if (TransferableSelectionUtility.IsModLoaded(LegacyPackageId))
             {
-                return;
+                var transporters = TransportersField?.GetValue(__instance) as List<CompTransporter>;
+                if (transporters != null && transporters.Count > 0 && transporters[0].parent.TryGetComp<CompShuttle>() != null) return;
             }
-
-            TransferableSelectionUtility.DrawBetweenResetAndAccept(
-                rect,
-                selectPawns => SelectMaximum(__instance, selectPawns));
+            TransferableSelectionUtility.DrawBetweenResetAndAccept(rect, action => Execute(__instance, action));
         }
 
-        private static bool IsHandledByLegacyPassengerShuttlePacking(Dialog_LoadTransporters dialog)
+        [HarmonyPatch(typeof(Dialog_LoadTransporters), "DoWindowContents")]
+        private static class SortButtonPatch
         {
-            if (!TransferableSelectionUtility.IsModLoaded(LegacyPassengerShuttlePackingPackageId) ||
-                dialog == null ||
-                TransportersField == null)
+            private static void Postfix(Dialog_LoadTransporters __instance, Rect inRect)
             {
-                return false;
+                var list = TransferableSelectionUtility.GetTransferables(__instance, TransferablesField, nameof(Dialog_LoadTransporters));
+                TransferableSelectionUtility.DrawSortButton(inRect, list);
             }
-
-            var transporters = TransportersField.GetValue(dialog) as List<CompTransporter>;
-            if (transporters == null || transporters.Count == 0)
-            {
-                return false;
-            }
-
-            CompTransporter firstTransporter = transporters[0];
-            return firstTransporter != null &&
-                   firstTransporter.parent != null &&
-                   firstTransporter.parent.TryGetComp<CompShuttle>() != null;
         }
 
-        private static void SelectMaximum(Dialog_LoadTransporters dialog, bool selectPawns)
+        private static void Execute(Dialog_LoadTransporters dialog, int action)
         {
-            List<TransferableOneWay> transferables =
-                TransferableSelectionUtility.GetTransferables(
-                    dialog, TransferablesField, nameof(Dialog_LoadTransporters));
-
-            if (transferables == null)
+            var list = TransferableSelectionUtility.GetTransferables(dialog, TransferablesField, nameof(Dialog_LoadTransporters));
+            if (list == null) return;
+            if (action == 0) TransferableSelectionUtility.SelectMaximum(list, true);
+            else if (action == 1) TransferableSelectionUtility.SelectMaximum(list, false);
+            else if (action == 2) TransferableSelectionUtility.SelectPawnCount(list);
+            else if (action == 3)
             {
-                return;
+                float capacity = (float)(MassCapacity?.GetValue(dialog) ?? 0f);
+                TransferableSelectionUtility.FillItems(list, capacity, () => (float)(MassUsage?.GetValue(dialog) ?? 0f));
             }
-
-            TransferableSelectionUtility.SelectMaximum(transferables, selectPawns);
-
-            if (CountToTransferChangedMethod == null)
-            {
-                Log.ErrorOnce(
-                    "[Lilly Universal Transport Packing] Dialog_LoadTransporters.CountToTransferChanged was not found.",
-                    74311003);
-                return;
-            }
-
-            CountToTransferChangedMethod.Invoke(dialog, null);
+            CountChanged?.Invoke(dialog, null);
         }
     }
 }

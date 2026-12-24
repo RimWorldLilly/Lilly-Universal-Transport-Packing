@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LillyUniversalTransportPacking_SelectAllItems>물품 최대 선택</LillyUniversalTransportPacking_SelectAllItems>
-  <LillyUniversalTransportPacking_SelectAllPawns>사람·동물 최대</LillyUniversalTransportPacking_SelectAllPawns>
+  <LillyUniversalTransportPacking_SelectAllItems>물품 전체</LillyUniversalTransportPacking_SelectAllItems>
+  <LillyUniversalTransportPacking_SelectAllPawns>폰 전체</LillyUniversalTransportPacking_SelectAllPawns>
+  <LillyUniversalTransportPacking_SelectPawnCount>인원수 선택</LillyUniversalTransportPacking_SelectPawnCount>
+  <LillyUniversalTransportPacking_FillItems>물품 채우기</LillyUniversalTransportPacking_FillItems>
+  <LillyUniversalTransportPacking_Sort>정렬</LillyUniversalTransportPacking_Sort>
+  <LillyUniversalTransportPacking_SettingsPawnCount>자동 선택 인원수: {0}</LillyUniversalTransportPacking_SettingsPawnCount>
+  <LillyUniversalTransportPacking_SettingsReserveMass>여유 질량(kg): {0}</LillyUniversalTransportPacking_SettingsReserveMass>
+  <LillyUniversalTransportPacking_SettingsPawnSort>인원 정렬 기준</LillyUniversalTransportPacking_SettingsPawnSort>
+  <LillyUniversalTransportPacking_SettingsItemSort>물품 정렬 기준</LillyUniversalTransportPacking_SettingsItemSort>
+  <LillyUniversalTransportPacking_PawnSort_0>전투력순</LillyUniversalTransportPacking_PawnSort_0>
+  <LillyUniversalTransportPacking_PawnSort_1>이름순</LillyUniversalTransportPacking_PawnSort_1>
+  <LillyUniversalTransportPacking_PawnSort_2>건강순</LillyUniversalTransportPacking_PawnSort_2>
+  <LillyUniversalTransportPacking_PawnSort_3>이동 속도순</LillyUniversalTransportPacking_PawnSort_3>
+  <LillyUniversalTransportPacking_PawnSort_4>전투력순</LillyUniversalTransportPacking_PawnSort_4>
+  <LillyUniversalTransportPacking_ItemSort_0>이름순</LillyUniversalTransportPacking_ItemSort_0>
+  <LillyUniversalTransportPacking_ItemSort_1>가벼운 순</LillyUniversalTransportPacking_ItemSort_1>
+  <LillyUniversalTransportPacking_ItemSort_2>무거운 순</LillyUniversalTransportPacking_ItemSort_2>
+  <LillyUniversalTransportPacking_ItemSort_3>가치 높은 순</LillyUniversalTransportPacking_ItemSort_3>
 </LanguageData>

@@ -11,84 +11,49 @@ namespace Lilly.UniversalTransportPacking.Patches
     [HarmonyPatch(typeof(Dialog_FormCaravan), "DoBottomButtons")]
     internal static class DialogFormCaravanPatch
     {
-        private const float VanillaButtonWidth = 160f;
-        private const float VanillaButtonGap = 8.5f;
-        private const float ButtonSideGap = 6f;
-
-        private static readonly FieldInfo TransferablesField =
-            AccessTools.Field(typeof(Dialog_FormCaravan), "transferables");
-
-        private static readonly FieldInfo AutoSelectTravelSuppliesField =
-            AccessTools.Field(typeof(Dialog_FormCaravan), "autoSelectTravelSupplies");
-
-        private static readonly FieldInfo TravelSuppliesTransferField =
-            AccessTools.Field(typeof(Dialog_FormCaravan), "travelSuppliesTransfer");
-
-        private static readonly MethodInfo NotifyTransferablesChangedMethod =
-            AccessTools.Method(typeof(Dialog_FormCaravan), "Notify_TransferablesChanged");
+        private static readonly FieldInfo TransferablesField = AccessTools.Field(typeof(Dialog_FormCaravan), "transferables");
+        private static readonly FieldInfo AutoSelectField = AccessTools.Field(typeof(Dialog_FormCaravan), "autoSelectTravelSupplies");
+        private static readonly FieldInfo TravelTransferField = AccessTools.Field(typeof(Dialog_FormCaravan), "travelSuppliesTransfer");
+        private static readonly MethodInfo NotifyChanged = AccessTools.Method(typeof(Dialog_FormCaravan), "Notify_TransferablesChanged");
+        private static readonly PropertyInfo MassCapacity = AccessTools.Property(typeof(Dialog_FormCaravan), "MassCapacity");
+        private static readonly PropertyInfo MassUsage = AccessTools.Property(typeof(Dialog_FormCaravan), "MassUsage");
 
         private static void Postfix(Dialog_FormCaravan __instance, Rect rect)
         {
-            // Place the two new controls in the gaps around the vanilla Reset,
-            // Change Route and Send controls. Keep a safety margin on both sides.
-            float resetX = rect.width / 2f - VanillaButtonWidth - VanillaButtonGap;
-            float routeX = rect.width / 2f + VanillaButtonGap;
-            float sendX = rect.width - VanillaButtonWidth;
-
-            float firstX = VanillaButtonWidth + ButtonSideGap;
-            float firstWidth = resetX - ButtonSideGap - firstX;
-
-            float secondX = routeX + VanillaButtonWidth + ButtonSideGap;
-            float secondWidth = sendX - ButtonSideGap - secondX;
-
-            float buttonWidth = Mathf.Min(firstWidth, secondWidth);
-            if (buttonWidth < 108f)
-            {
-                return;
-            }
-
-            TransferableSelectionUtility.DrawButtons(
-                rect,
-                firstX,
-                secondX,
-                buttonWidth,
-                selectPawns => SelectMaximum(__instance, selectPawns));
+            float resetX = rect.width / 2f - 168.5f;
+            float routeX = rect.width / 2f + 168.5f;
+            float firstX = 166f;
+            float secondX = routeX + 166f;
+            float width = Mathf.Min(resetX - firstX - 6f, rect.width - 160f - secondX - 6f);
+            if (width < 75f) return;
+            TransferableSelectionUtility.DrawButtons(rect, firstX, secondX, width, action => Execute(__instance, action));
         }
 
-        private static void SelectMaximum(Dialog_FormCaravan dialog, bool selectPawns)
+        [HarmonyPatch(typeof(Dialog_FormCaravan), "DoWindowContents")]
+        private static class SortButtonPatch
         {
-            List<TransferableOneWay> transferables =
-                TransferableSelectionUtility.GetTransferables(
-                    dialog, TransferablesField, nameof(Dialog_FormCaravan));
-
-            if (transferables == null)
+            private static void Postfix(Dialog_FormCaravan __instance, Rect inRect)
             {
-                return;
+                var list = TransferableSelectionUtility.GetTransferables(__instance, TransferablesField, nameof(Dialog_FormCaravan));
+                TransferableSelectionUtility.DrawSortButton(inRect, list);
             }
+        }
 
-            if (AutoSelectTravelSuppliesField == null ||
-                TravelSuppliesTransferField == null ||
-                NotifyTransferablesChangedMethod == null)
+        private static void Execute(Dialog_FormCaravan dialog, int action)
+        {
+            var list = TransferableSelectionUtility.GetTransferables(dialog, TransferablesField, nameof(Dialog_FormCaravan));
+            if (list == null || AutoSelectField == null || TravelTransferField == null || NotifyChanged == null) return;
+            AutoSelectField.SetValue(dialog, false);
+            (TravelTransferField.GetValue(dialog) as TransferableOneWayWidget).IfNotNull(w => w.readOnly = false);
+            if (action == 0) TransferableSelectionUtility.SelectMaximum(list, true);
+            else if (action == 1) TransferableSelectionUtility.SelectMaximum(list, false);
+            else if (action == 2) TransferableSelectionUtility.SelectPawnCount(list);
+            else if (action == 3)
             {
-                Log.ErrorOnce(
-                    "[Lilly Universal Transport Packing] One or more Dialog_FormCaravan update members were not found.",
-                    74311004);
-                return;
+                float capacity = (float)(MassCapacity?.GetValue(dialog) ?? 0f);
+                TransferableSelectionUtility.FillItems(list, capacity, () => (float)(MassUsage?.GetValue(dialog) ?? 0f));
             }
-
-            // Automatic supply selection can recalculate item counts after pawn selection.
-            // Turn it off so the two bulk buttons remain category-specific.
-            AutoSelectTravelSuppliesField.SetValue(dialog, false);
-
-            var travelSuppliesTransfer =
-                TravelSuppliesTransferField.GetValue(dialog) as TransferableOneWayWidget;
-            if (travelSuppliesTransfer != null)
-            {
-                travelSuppliesTransfer.readOnly = false;
-            }
-
-            TransferableSelectionUtility.SelectMaximum(transferables, selectPawns);
-            NotifyTransferablesChangedMethod.Invoke(dialog, null);
+            NotifyChanged.Invoke(dialog, null);
         }
     }
 }

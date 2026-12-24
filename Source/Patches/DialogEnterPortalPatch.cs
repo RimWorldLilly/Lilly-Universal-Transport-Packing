@@ -11,31 +11,33 @@ namespace Lilly.UniversalTransportPacking.Patches
     [HarmonyPatch(typeof(Dialog_EnterPortal), "DoBottomButtons")]
     internal static class DialogEnterPortalPatch
     {
-        private const string LegacyAncientHatchPackingPackageId = "lilly.ancienthatchpacking";
-
-        private static readonly FieldInfo TransferablesField =
-            AccessTools.Field(typeof(Dialog_EnterPortal), "transferables");
+        private const string LegacyPackageId = "lilly.ancienthatchpacking";
+        private static readonly FieldInfo TransferablesField = AccessTools.Field(typeof(Dialog_EnterPortal), "transferables");
 
         private static void Postfix(Dialog_EnterPortal __instance, Rect rect)
         {
-            // The older Ancient Hatch mod already draws these buttons in this dialog.
-            if (TransferableSelectionUtility.IsModLoaded(LegacyAncientHatchPackingPackageId))
-            {
-                return;
-            }
-
-            TransferableSelectionUtility.DrawBetweenResetAndAccept(
-                rect,
-                selectPawns => SelectMaximum(__instance, selectPawns));
+            if (TransferableSelectionUtility.IsModLoaded(LegacyPackageId)) return;
+            TransferableSelectionUtility.DrawBetweenResetAndAccept(rect, action => Execute(__instance, action));
         }
 
-        private static void SelectMaximum(Dialog_EnterPortal dialog, bool selectPawns)
+        [HarmonyPatch(typeof(Dialog_EnterPortal), "DoWindowContents")]
+        private static class SortButtonPatch
         {
-            List<TransferableOneWay> transferables =
-                TransferableSelectionUtility.GetTransferables(
-                    dialog, TransferablesField, nameof(Dialog_EnterPortal));
+            private static void Postfix(Dialog_EnterPortal __instance, Rect inRect)
+            {
+                var list = TransferableSelectionUtility.GetTransferables(__instance, TransferablesField, nameof(Dialog_EnterPortal));
+                TransferableSelectionUtility.DrawSortButton(inRect, list);
+            }
+        }
 
-            TransferableSelectionUtility.SelectMaximum(transferables, selectPawns);
+        private static void Execute(Dialog_EnterPortal dialog, int action)
+        {
+            var list = TransferableSelectionUtility.GetTransferables(dialog, TransferablesField, nameof(Dialog_EnterPortal));
+            if (list == null) return;
+            if (action == 0) TransferableSelectionUtility.SelectMaximum(list, true);
+            else if (action == 1) TransferableSelectionUtility.SelectMaximum(list, false);
+            else if (action == 2) TransferableSelectionUtility.SelectPawnCount(list);
+            // Ancient portals do not expose a mass capacity, so the mass-fill action is intentionally a no-op.
         }
     }
 }
