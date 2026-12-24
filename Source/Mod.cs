@@ -25,11 +25,11 @@ namespace Lilly.UniversalTransportPacking
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(inRect);
             listing.Label("LillyUniversalTransportPacking_SettingsPawnCount".Translate(Settings.pawnCount));
-            listing.IntEntry(ref Settings.pawnCount, 1);
+            listing.IntEntry(ref Settings.pawnCount, ref pawnCountBuffer, 1, 1);
             Settings.pawnCount = Mathf.Clamp(Settings.pawnCount, 1, 500);
             listing.GapLine();
             listing.Label("LillyUniversalTransportPacking_SettingsReserveMass".Translate(Settings.reserveMass.ToString("0.##")));
-            listing.Slider(ref Settings.reserveMass, 0f, 10000f);
+            Settings.reserveMass = listing.Slider(Settings.reserveMass, 0f, 10000f);
             listing.GapLine();
             listing.Label("LillyUniversalTransportPacking_SettingsPawnSort".Translate());
             if (listing.ButtonText(("LillyUniversalTransportPacking_PawnSort_" + Settings.pawnSortMode).Translate()))
