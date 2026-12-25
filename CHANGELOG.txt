@@ -1,3 +1,6 @@
+v1.2.23
+- [수정] About.xml의 잘못된 숫자 텍스트로 인한 모드 메타데이터 로딩 오류 수정.
+
 v1.2.22
 - [빌드] GitHub Actions Release 빌드 산출 DLL 갱신.
 
