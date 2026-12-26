@@ -19,26 +19,33 @@
     <li>lilly.passengershuttlepacking</li>
     <li>lilly.ancienthatchpacking</li>
   </loadAfter>
-  <description>운송기와 상단 구성창에서 폰과 물품을 빠르게 선택하고, 정렬 순서와 수용 가능 질량에 따라 적재를 보조하는 모드입니다.
+  <description>[한국어]
+운송기 적재 창, Odyssey 고대 저장고 포탈, 상단 구성·재편 창에서 Pawn과 물품을 빠르게 선택하고 정렬하는 RimWorld 1.7 적재 보조 모드입니다. 수용 가능 질량을 계산해 물품을 자동으로 채우거나, 지정한 인원수만큼 Pawn을 선택할 수 있습니다.
+
+[주요 기능]
+• Pawn 전체 선택 및 물품 전체 선택.
+• 설정한 인원수만큼 Pawn 자동 선택.
+• 남은 수용 가능 질량을 계산해 물품을 채우고, 설정한 여유 질량을 남깁니다.
+• Pawn 정렬: 전투력, 이름, 건강, 이동 속도.
+• 물품 정렬: 이름, 질량, 시장 가치.
+• 거래·운반 목록 상단에 정렬 버튼을 추가하고, 수락 버튼 왼쪽 설정 버튼으로 Mod Options에 접근합니다.
+
+[적용 창별 동작]
+• 운송기 적재 창: Pawn/물품 선택과 잔여 질량 기준 물품 채우기를 지원합니다.
+• Odyssey 고대 저장고 포탈: 질량 제한이 없으므로 물품 전체 선택만 표시하고 중복 동작인 물품 채우기 버튼은 숨깁니다.
+• 상단 구성 및 재편 창: Pawn/물품 선택과 정렬, 여유 질량을 고려한 자동 적재를 지원합니다.
+
+[의존성 및 호환성]
+RimWorld 1.7과 Harmony 3.0이 필요합니다. 여객 왕복선 및 고대 저장고 전용 Lilly 적재 모드와 함께 사용할 때는 중복 기능을 피하도록 구성되어 있습니다. 실제 표시되는 버튼은 현재 창 유형에 따라 달라집니다.
 
 [English]
-A transport packing helper that sorts pawns and items, selects a configured number of pawns, and fills available mass capacity.
-
-[저작권 및 라이선스]
-저작권자: Copyright (C) 2026 Lilly
-라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
-라이선스 전문: https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing/blob/main/LICENSE
-
-[Copyright &amp; License]
-Copyright holder: Copyright (C) 2026 Lilly
-License: GNU General Public License v3.0 only (GPL-3.0-only)
-Full license text: https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing/blob/main/LICENSE
+A RimWorld 1.7 packing helper for transport loading, Odyssey ancient-hatch portals, and caravan/transport group configuration windows. It selects all pawns or items, selects a configured number of pawns, sorts pawns by combat power/name/health/movement speed and items by name/mass/market value, and fills remaining mass capacity while preserving a configurable margin. Ancient-hatch portals have no mass limit, so they show Select All Items but hide the redundant Fill Items action. Requires Harmony 3.0.
 
 More details:
 https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing/blob/main/README.md
 
 Source code:
 https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.24</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.25</modVersion>
 </ModMetaData>
 
