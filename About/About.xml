@@ -38,6 +38,20 @@
 [의존성 및 호환성]
 RimWorld 1.7과 Harmony 3.0이 필요합니다. 여객 왕복선 및 고대 저장고 전용 Lilly 적재 모드와 함께 사용할 때는 중복 기능을 피하도록 구성되어 있습니다. 실제 표시되는 버튼은 현재 창 유형에 따라 달라집니다.
 
+
+
+[사용 방법]
+1. 운송기 적재, 고대 저장고 포탈 또는 상단 구성·재편 창을 엽니다.
+2. **폰 전체**, **물품 전체**, **인원수 선택**, **물품 채우기** 버튼으로 선택을 관리합니다. **정렬** 버튼은 설정한 기준으로 목록을 정렬합니다.
+3. 옵션 > 모드 설정 > **Lilly Universal Transport Packing**에서 자동 선택 인원수, 여유 질량, Pawn 정렬(전투력·이름·건강·이동 속도), 물품 정렬(이름·무게·가치)을 설정합니다.
+4. 고대 저장고 포탈은 질량 제한이 없으므로 물품 전체 선택만 제공하며 물품 채우기는 표시되지 않습니다.
+
+[How to use]
+1. Open a transport loading dialog, Odyssey ancient-hatch portal, or caravan/transport group configuration window.
+2. Use **폰 전체**, **물품 전체**, **인원수 선택**, and **물품 채우기** to manage selections. **정렬** sorts the list using the configured order.
+3. Open **Options > Mod Settings > Lilly Universal Transport Packing** to set the automatic pawn count, reserved mass, pawn sort order, and item sort order.
+4. Ancient-hatch portals have no mass limit, so they provide Select All Items but not Fill Items.
+
 [English]
 A RimWorld 1.7 packing helper for transport loading, Odyssey ancient-hatch portals, and caravan/transport group configuration windows. It selects all pawns or items, selects a configured number of pawns, sorts pawns by combat power/name/health/movement speed and items by name/mass/market value, and fills remaining mass capacity while preserving a configurable margin. Ancient-hatch portals have no mass limit, so they show Select All Items but hide the redundant Fill Items action. Requires Harmony 3.0.
 
@@ -46,6 +60,6 @@ https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing/blob/main/REA
 
 Source code:
 https://github.com/RimWorldLilly/Lilly-Universal-Transport-Packing</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.25</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.2.28</modVersion>
 </ModMetaData>
 
